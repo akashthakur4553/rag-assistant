@@ -86,7 +86,26 @@ Endpoint handling standard HTTP multi-part attachments dropping newly loaded fil
 ### `GET /health`
 Validates readiness statuses alongside collection sizes natively.
 
-## Quick Start / Development
+## Running the Project
+
+### Option 1: Full System via Docker Compose (Recommended)
+
+The easiest way to run the entire backend pipeline and its accompanying frontend interface.
+
+```bash
+# Run from the root of the project
+docker-compose up --build
+```
+
+- The **Frontend API** will be accessible at: `http://localhost:3000`
+- The **FastAPI Backend Services** are at: `http://localhost:8000`
+- _Note: The initial boot may take a few minutes as it downloads the HuggingFace models natively to a persistent Docker volume._
+
+**Ingesting Documents:** You can drop `.pdf` and `.txt` files directly into `backend/data/documents/` concurrently while the server is running to easily import data via the UI or API endpoints.
+
+### Option 2: Local Backend Development (Python Native)
+
+To run strictly the backend ecosystem for debugging:
 
 ```bash
 cd backend
