@@ -1,0 +1,39 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the documents folder so you can add files without rebuilding.
+      - ./backend/data/documents:/app/data/documents
+      # Persist the ChromaDB index and HuggingFace model cache across restarts.
+      - chroma-data:/app/data/chroma_db
+      - hf-cache:/root/.cache/huggingface
+    environment:
+      - DOCUMENTS_DIR=/app/data/documents
+      - CORS_ORIGINS=http://localhost:3000
+      - LLM_THREADS=4
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s  # LLM download can take a while on first run
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  chroma-data:
+  hf-cache:
